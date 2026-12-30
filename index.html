@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorreguts 2027 · Club Ciclista Gràcia</title>
+<meta name="description" content="Consulta els recorreguts dels grups del Club Ciclista Gràcia. Mapa, itineraris, horaris i GPX.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="styles.css?v=autonoma-1">
+<script defer src="vendor/leaflet/leaflet.js"></script>
+<script defer src="routes.js?v=autonoma-1"></script>
+<script defer src="routes-super-a.js?v=autonoma-1"></script>
+<script defer src="route-filter.js?v=4"></script>
+<script defer src="sheet-sync.js?v=autonoma-1"></script>
+<script defer src="groups.js?v=autonoma-1"></script>
+<script defer src="gpx-loader.js?v=autonoma-1"></script>
+<script defer src="app.js?v=autonoma-1"></script>
+</head>
+<body>
+<header class="club-header">
+  <div class="brand"><div class="brand-mark" aria-hidden="true">CCG</div><div><div class="brand-name">Club Ciclista Gràcia</div><div class="brand-since">Des de 1929</div></div></div>
+  <div class="season">TEMPORADA 2027</div>
+</header>
+<main>
+<section class="page-heading"><div><p class="eyebrow">CICLISME DE CARRETERA</p><h1 id="page-title">Recorreguts</h1></div><div id="route-summary" class="summary-label" hidden><strong id="route-count">0</strong> <span id="route-count-label">sortides programades</span></div></section>
+<div class="layout">
+<aside class="panel sidebar" aria-label="Selecció de recorreguts">
+  <div class="group-picker"><label for="group">Tria el grup</label><select id="group" disabled><option value="">Carregant grups…</option></select><p id="groups-warning" class="sheet-status" hidden></p></div>
+  <div id="route-controls" hidden>
+  <div class="sidebar-head"><h2>Tria una sortida</h2><p>Clica una ruta per veure-la sola o marca'n diverses.</p></div>
+  <label for="month">Mostra</label><select id="month"></select>
+  <div class="bulk"><button id="all" type="button">Mostra totes</button><button id="none" type="button">Amaga totes</button></div>
+  <div id="route-list" class="route-list"></div>
+  <p class="count-note" id="selection-status" role="status" aria-live="polite"></p>
+  <p id="sheet-status" class="sheet-status" role="status" aria-live="polite" hidden></p>
+  </div>
+</aside>
+<section id="group-welcome" class="panel group-welcome"><h2>Selecciona un grup per començar</h2><p>Consulta les sortides programades, els mapes i els arxius GPX del teu grup.</p></section>
+<div id="main-content" class="main-content" hidden>
+  <section class="panel map-panel" aria-label="Mapa interactiu dels recorreguts">
+    <div class="map-header"><div><h2>Mapa dels recorreguts</h2><p id="map-caption">Selecciona una sortida</p></div><button id="fit" type="button" class="secondary">Centra el mapa</button></div>
+    <div class="map-wrap"><div id="map" aria-label="Mapa de les rutes ciclistes"></div><div id="tiles-notice" hidden>El mapa base no està disponible. El traçat GPS continua visible.</div><div id="gpx-notice" hidden>Traçat GPX pendent d'incorporar</div></div>
+  </section>
+  <section id="details" class="panel details" aria-live="polite"></section>
+</div>
+</div>
+<footer id="footer">Club Ciclista Gràcia · Temporada 2027</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Opcional: enganxa en una línia nova l'enllaç CSV publicat de la pestanya Grups.
+# Si no hi ha cap enllaç, es llegirà el fitxer grups.csv.
