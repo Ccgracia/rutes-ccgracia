@@ -2,6 +2,7 @@
 async function startConsole(){
 const {groups,activeGroup,groupURL,warning}=await window.CCG_GROUPS.init();
 const $=id=>document.getElementById(id);
+window.CCG_WEATHER?.initAlerts();
 const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
 $("group").replaceChildren(mk("option","","Selecciona un grup"));$("group").firstChild.value="";$("group").disabled=false;
 if(warning){$("groups-warning").textContent=warning;$("groups-warning").hidden=false;}
@@ -156,6 +157,7 @@ function link(text,href,kind,download){
 function drawDetails(){
   const detail=$("details");detail.replaceChildren();
   const r=focused&&shown.has(focused)?routeById(focused):shown.size===1?routeById([...shown][0]):null;
+  window.CCG_WEATHER?.setAlertContext(r);
   if(!r){
     if(currentMonth==="next"&&!available().length){
       detail.append(mk("h2","detail-title","Cap propera sortida"),mk("p","empty","Selecciona un mes o tota la temporada per consultar les sortides anteriors."));
@@ -170,6 +172,7 @@ function drawDetails(){
   const actions=mk("div","actions");if(trackState(r)==="ready")actions.append(link("Descarrega GPX","gpx/"+encodeURIComponent(r.gpx),false,r.gpx));const trackLink=r.trackInfo?.provisional&&r.trackInfo.url;const routeLink=trackLink||r.url;if(routeLink)actions.append(link(trackLink&&trackLink!==r.url?"Ride with GPS (GPX de prova)":"Ride with GPS",routeLink,true));
   header.append(name,actions);detail.append(header);
   const grid=mk("div","metric-grid");grid.append(metric("Distància",fmt.format(r.distance),"km"),metric("Desnivell positiu",fmt.format(r.elevation),"m"),metric("Velocitat mitjana aproximada",Number.isFinite(r.speed)?fmt.format(r.speed):"—",Number.isFinite(r.speed)?"km/h":""),metric("Hora de sortida del grup",r.departure,"h","(Jardinets de Gràcia)"),metric("Sortida del sol",r.sunrise||"—",r.sunrise?"h":""),metric("Hora aproximada d’arribada",r.arrival,"h","(inclou la parada de 40 min per esmorzar)"));detail.append(grid);
+  if(window.CCG_WEATHER){const weather=window.CCG_WEATHER.weatherPanel(r);detail.append(weather);weather.refreshWeather();}
   if(r.trackInfo?.provisional)detail.append(mk("p","pending-note","Traçat GPX de prova ("+fmt.format(r.trackInfo.distance)+" km). La fitxa mostra les dades de la programació del club."+(r.url&&r.url!==r.trackInfo.url?" L'enllaç Ride with GPS correspon al GPX de prova.":"")));
   const status=trackState(r);
   if(status==="pending")detail.append(mk("p","pending-note","El traçat i l'arxiu GPX d'aquesta sortida encara estan pendents d'incorporar."));
