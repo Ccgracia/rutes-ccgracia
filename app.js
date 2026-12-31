@@ -40,6 +40,7 @@ const base=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom
 let loaded=0; base.on("tileload",()=>{loaded++;$("tiles-notice").hidden=true;});
 base.on("tileerror",()=>{if(!loaded)$("tiles-notice").hidden=false;});
 base.addTo(map);
+const directions=window.CCG_DIRECTION?.attach(map,L,$("show-direction"));
 const routeLayers=new Map(),routeMarks=new Map();
 const trackCache=new Map(),trackQueue=[];
 let activeLoads=0;
@@ -87,7 +88,7 @@ function rebuildLayers(){
   const line=L.polyline(r.segments,{color:r.color,weight:4.5,opacity:.93,lineCap:"round",lineJoin:"round"});
   const popup=mk("div"); popup.append(mk("strong","",r.name),mk("div","",shortDate(r.date)+" · "+fmt.format(r.distance)+" km"));
   const btn=mk("button","secondary","Veure aquesta ruta");btn.type="button";btn.addEventListener("click",()=>selectOnly(r.id));popup.append(btn);
-  line.bindPopup(popup);line.on("click",()=>{focused=r.id;drawList();drawDetails();});
+  line.bindPopup(popup);line.on("click",()=>{focused=r.id;syncMap(false);drawList();drawDetails();});
   routeLayers.set(r.id,line);
   const marker=L.circleMarker(r.segments[0][0],{radius:6,color:"#fff",weight:2,fillColor:r.color,fillOpacity:1});
   marker.bindTooltip(mk("span","","Inici: "+r.name));
@@ -120,6 +121,7 @@ function syncMap(fit){
   $("gpx-notice").hidden=!(single&&pending);
   if(single&&pending)$("gpx-notice").textContent=singleLabel||"Traçat GPX pendent d'incorporar";
   if(fit)fitMap();
+  directions?.setRoutes(routes.filter(r=>shown.has(r.id)),focused);
 }
 function selectOnly(id){shown=new Set([id]);focused=id;map.closePopup();render(true);}
 function toggle(id,checked){

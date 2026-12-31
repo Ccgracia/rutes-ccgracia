@@ -6,7 +6,7 @@
 <title>Recorreguts 2027 · Club Ciclista Gràcia</title>
 <meta name="description" content="Consulta els recorreguts dels grups del Club Ciclista Gràcia. Mapa, itineraris, horaris i GPX.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=meteo-1">
+<link rel="stylesheet" href="styles.css?v=direction-1">
 <script defer src="vendor/leaflet/leaflet.js"></script>
 <script defer src="routes.js?v=autonoma-1"></script>
 <script defer src="routes-super-a.js?v=autonoma-1"></script>
@@ -15,7 +15,8 @@
 <script defer src="groups.js?v=autonoma-1"></script>
 <script defer src="gpx-loader.js?v=autonoma-1"></script>
 <script defer src="weather.js?v=1"></script>
-<script defer src="app.js?v=meteo-1"></script>
+<script defer src="route-direction.js?v=1"></script>
+<script defer src="app.js?v=direction-1"></script>
 </head>
 <body>
 <header class="club-header">
@@ -39,7 +40,7 @@
 <section id="group-welcome" class="panel group-welcome"><h2>Selecciona un grup per començar</h2><p>Consulta les sortides programades, els mapes i els arxius GPX del teu grup.</p></section>
 <div id="main-content" class="main-content" hidden>
   <section class="panel map-panel" aria-label="Mapa interactiu dels recorreguts">
-    <div class="map-header"><div><h2>Mapa dels recorreguts</h2><p id="map-caption">Selecciona una sortida</p></div><button id="fit" type="button" class="secondary">Centra el mapa</button></div>
+    <div class="map-header"><div><h2>Mapa dels recorreguts</h2><p id="map-caption">Selecciona una sortida</p></div><div class="map-actions"><label class="direction-toggle" for="show-direction" title="Indica el sentit segons l’ordre dels punts del GPX"><input type="checkbox" id="show-direction" checked disabled><span>Mostra el sentit</span></label><button id="fit" type="button" class="secondary">Centra el mapa</button></div></div>
     <div class="map-wrap"><div id="map" aria-label="Mapa de les rutes ciclistes"></div><div id="tiles-notice" hidden>El mapa base no està disponible. El traçat GPS continua visible.</div><div id="gpx-notice" hidden>Traçat GPX pendent d'incorporar</div></div>
   </section>
   <section id="details" class="panel details" aria-live="polite"></section>
