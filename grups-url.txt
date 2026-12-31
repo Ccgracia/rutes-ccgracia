@@ -1,2 +1,3 @@
 # Opcional: enganxa en una línia nova l'enllaç CSV publicat de la pestanya Grups.
 # Si no hi ha cap enllaç, es llegirà el fitxer grups.csv.
+https://docs.google.com/spreadsheets/d/e/2PACX-1vS9-bvc8-hadaDpRDppLZHrgebRMwHbU453wW7yddeMy1tHN46zF0bv4ZLovqSs9jq_pzxdGMt7bOod/pub?gid=535881110&single=true&output=csv
