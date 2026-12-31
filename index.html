@@ -3,30 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recorreguts 2027 · Club Ciclista Gràcia</title>
+<title>Recorreguts · Club Ciclista Gràcia</title>
 <meta name="description" content="Consulta els recorreguts dels grups del Club Ciclista Gràcia. Mapa, itineraris, horaris i GPX.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=direction-1">
+<link rel="stylesheet" href="styles.css?v=season-1">
 <script defer src="vendor/leaflet/leaflet.js"></script>
 <script defer src="routes.js?v=autonoma-1"></script>
 <script defer src="routes-super-a.js?v=autonoma-1"></script>
 <script defer src="route-filter.js?v=4"></script>
-<script defer src="sheet-sync.js?v=autonoma-1"></script>
+<script defer src="sheet-sync.js?v=season-1"></script>
 <script defer src="groups.js?v=autonoma-1"></script>
 <script defer src="gpx-loader.js?v=autonoma-1"></script>
 <script defer src="weather.js?v=1"></script>
 <script defer src="route-direction.js?v=1"></script>
-<script defer src="app.js?v=direction-1"></script>
+<script defer src="app.js?v=season-1"></script>
 </head>
 <body>
 <header class="club-header">
   <div class="brand"><div class="brand-mark" aria-hidden="true">CCG</div><div><div class="brand-name">Club Ciclista Gràcia</div><div class="brand-since">Des de 1929</div></div></div>
-  <div class="season">TEMPORADA 2027</div>
+  <div class="season" id="season-label">TEMPORADA</div>
 </header>
 <main>
 <section class="page-heading"><div><p class="eyebrow">CICLISME DE CARRETERA</p><h1 id="page-title">Recorreguts</h1></div><div id="route-summary" class="summary-label" hidden><strong id="route-count">0</strong> <span id="route-count-label">sortides programades</span></div></section>
 <div class="layout">
 <aside class="panel sidebar" aria-label="Selecció de recorreguts">
+  <div class="season-picker"><label for="season">Tria la temporada</label><select id="season" disabled><option value="">Carregant temporades…</option></select></div>
   <div class="group-picker"><label for="group">Tria el grup</label><select id="group" disabled><option value="">Carregant grups…</option></select><p id="groups-warning" class="sheet-status" hidden></p></div>
   <div id="route-controls" hidden>
   <div class="sidebar-head"><h2>Tria una sortida</h2><p>Clica una ruta per veure-la sola o marca'n diverses.</p></div>
@@ -37,7 +38,7 @@
   <p id="sheet-status" class="sheet-status" role="status" aria-live="polite" hidden></p>
   </div>
 </aside>
-<section id="group-welcome" class="panel group-welcome"><h2>Selecciona un grup per començar</h2><p>Consulta les sortides programades, els mapes i els arxius GPX del teu grup.</p></section>
+<section id="group-welcome" class="panel group-welcome"><h2>Selecciona la temporada i el grup</h2><p>Consulta les sortides programades, els mapes i els arxius GPX del teu grup.</p></section>
 <div id="main-content" class="main-content" hidden>
   <section class="panel map-panel" aria-label="Mapa interactiu dels recorreguts">
     <div class="map-header"><div><h2>Mapa dels recorreguts</h2><p id="map-caption">Selecciona una sortida</p></div><div class="map-actions"><label class="direction-toggle" for="show-direction" title="Indica el sentit segons l’ordre dels punts del GPX"><input type="checkbox" id="show-direction" checked disabled><span>Mostra el sentit</span></label><button id="fit" type="button" class="secondary">Centra el mapa</button></div></div>
@@ -57,7 +58,7 @@
  </div>
  <div class="alert-widget"><iframe id="meteo-alert-frame" title="Mapa oficial d'avisos de Meteocat" loading="lazy" width="297" height="525" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="weather-source">Font: Servei Meteorològic de Catalunya (Meteocat)</p></div>
 </section>
-<footer id="footer">Club Ciclista Gràcia · Temporada 2027</footer>
+<footer id="footer">Club Ciclista Gràcia</footer>
 </main>
 </body>
 </html>

@@ -4,35 +4,93 @@ const {groups,activeGroup,groupURL,warning}=await window.CCG_GROUPS.init();
 const $=id=>document.getElementById(id);
 window.CCG_WEATHER?.initAlerts();
 const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+// A season is the calendar year of Data, not the route ID. The current
+// season is always selectable, including before its first scheduled ride.
+const {parseSchedule,mergeSchedule,metadata,fetchSchedule}=window.CCG_SHEET;
+const {madridDate,selectRoutes}=window.CCG_FILTER;
+const validSeason=y=>/^(202[7-9]|20[3-9][0-9])$/.test(String(y??""));
+const defaultSeason=()=>String(Math.min(2099,Math.max(2027,Number(madridDate().slice(0,4)))));
+const requestedSeason=new URL(location.href).searchParams.get("temporada");
+let seasonExplicit=validSeason(requestedSeason),currentSeason=seasonExplicit?requestedSeason:defaultSeason();
+const yearsByGroup=new Map();
+let onSeasonChanged=()=>{};
+function cachedRows(group){
+  try{const csv=localStorage.getItem(group.cacheKey);if(csv)return parseSchedule(csv);}catch{}
+  return group.routes;
+}
+function cacheSchedule(group,schedule){
+  const quote=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const columns=["id","date","name","distance","elevation","speed","departure","arrival","outbound","return","url","sunrise","gpxFile"];
+  const csv=[[...window.CCG_SHEET.HEADERS,window.CCG_SHEET.SUNRISE_HEADER,window.CCG_SHEET.GPX_HEADER].map(quote).join(','),...schedule.map(r=>columns.map(k=>quote(r[k])).join(','))].join('\n');
+  try{localStorage.setItem(group.cacheKey,csv);}catch{}
+}
+function rebuildSeasons(){
+  const years=new Set([defaultSeason(),currentSeason]);
+  for(const list of yearsByGroup.values())for(const year of list)years.add(year);
+  const sorted=[...years].filter(validSeason).sort((a,b)=>b.localeCompare(a));
+  const select=$("season");
+  if([...select.options].map(o=>o.value).join(',')!==sorted.join(',')){
+    select.replaceChildren(...sorted.map(year=>{const option=mk("option","",year);option.value=year;return option;}));
+  }
+  select.value=currentSeason;select.disabled=false;
+  $("season-label").textContent="TEMPORADA "+currentSeason;
+  document.title="Recorreguts"+(activeGroup?" "+activeGroup.name:"")+" "+currentSeason+" · Club Ciclista Gràcia";
+  $("footer").textContent="Club Ciclista Gràcia"+(activeGroup?" · "+activeGroup.name:"")+" · Temporada "+currentSeason;
+}
+function rememberYears(group,schedule){
+  yearsByGroup.set(group.id,new Set(schedule.map(r=>r.date.slice(0,4)).filter(validSeason)));
+  rebuildSeasons();
+}
+for(const group of groups)yearsByGroup.set(group.id,new Set(cachedRows(group).map(r=>r.date.slice(0,4)).filter(validSeason)));
+rebuildSeasons();
+$("season").addEventListener("change",()=>{
+  const year=$("season").value;if(!validSeason(year)||year===currentSeason)return;
+  seasonExplicit=true;currentSeason=year;
+  const url=new URL(location.href);url.searchParams.set("temporada",year);
+  try{history.replaceState(null,"",url.href);}catch{}
+  rebuildSeasons();onSeasonChanged();
+});
+function refreshDefaultSeason(){
+  const next=defaultSeason();
+  if(!seasonExplicit&&next!==currentSeason){currentSeason=next;rebuildSeasons();onSeasonChanged();return true;}
+  rebuildSeasons();return false;
+}
+// Discover years from all group sheets, including before choosing a group.
+// Keep the cached years on errors; a failed background sheet must not block navigation.
+let discovering=false,lastDiscovery=0;
+async function discoverSeasons(){
+  if(discovering)return;discovering=true;lastDiscovery=Date.now();
+  const pending=groups.filter(g=>g.id!==activeGroup?.id);
+  async function worker(){
+    while(pending.length){const group=pending.shift();try{const schedule=await fetchSchedule(group.csvUrl);cacheSchedule(group,schedule);rememberYears(group,schedule);}catch{}}
+  }
+  try{await Promise.all(Array.from({length:Math.min(4,pending.length)},()=>worker()));}finally{discovering=false;}
+}
+
 $("group").replaceChildren(mk("option","","Selecciona un grup"));$("group").firstChild.value="";$("group").disabled=false;
 if(warning){$("groups-warning").textContent=warning;$("groups-warning").hidden=false;}
 for(const group of groups){const option=mk("option","",group.name);option.value=group.id;$("group").append(option);}
 $("group").value=activeGroup?.id??"";
-$("group").addEventListener("change",()=>{const target=groupURL($("group").value,location.href);if(target)location.assign(target);});
+$("group").addEventListener("change",()=>{const url=new URL(location.href);if(seasonExplicit)url.searchParams.set("temporada",currentSeason);else url.searchParams.delete("temporada");const target=groupURL($("group").value,url.href);if(target)location.assign(target);});
 if(activeGroup){
 $("group-welcome").hidden=true;
 $("route-controls").hidden=false;
 $("main-content").hidden=false;
 $("route-summary").hidden=false;
 const bundledRoutes=activeGroup.routes;
-const {parseSchedule,mergeSchedule,metadata,fetchSchedule}=window.CCG_SHEET;
-let routes=mergeSchedule(bundledRoutes,bundledRoutes);
-const sheetCacheKey=activeGroup.cacheKey;
-let cachedSchedule=null;
-try{cachedSchedule=localStorage.getItem(sheetCacheKey);if(cachedSchedule)routes=mergeSchedule(parseSchedule(cachedSchedule),bundledRoutes);}catch{}
+let routes=mergeSchedule(cachedRows(activeGroup),bundledRoutes);
 const fmt=new Intl.NumberFormat("ca-ES",{maximumFractionDigits:1});
 const formatDate=d=>new Intl.DateTimeFormat("ca-ES",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z"));
 const shortDate=d=>d.slice(8,10)+"/"+d.slice(5,7);
 const routeById=id=>routes.find(r=>r.id===id);
 const monthName=m=>new Intl.DateTimeFormat("ca-ES",{month:"long",timeZone:"UTC"}).format(new Date(m+"-01T12:00:00Z"));
 const capitalize=s=>s.charAt(0).toUpperCase()+s.slice(1);
-document.title="Recorreguts "+activeGroup.name+" 2027 · Club Ciclista Gràcia";
 $("page-title").textContent="Recorreguts · "+activeGroup.name;
-$("footer").textContent="Club Ciclista Gràcia · "+activeGroup.name+" · Temporada 2027";
-const months=()=>[...new Set(routes.map(r=>r.date.slice(0,7)))].sort();
-const {madridDate,selectRoutes}=window.CCG_FILTER;
-let currentMonth="next",today=madridDate();
-const first=selectRoutes(routes,currentMonth,today)[0];
+const seasonRoutes=()=>routes.filter(r=>r.date.slice(0,4)===currentSeason);
+const months=()=>[...new Set(seasonRoutes().map(r=>r.date.slice(0,7)))].sort();
+const initialMode=()=>currentSeason<madridDate().slice(0,4)?"all":"next";
+let currentMonth=initialMode(),today=madridDate();
+const first=selectRoutes(seasonRoutes(),currentMonth,today)[0];
 let shown=new Set(first?[first.id]:[]),focused=first?.id??null;
 const map=L.map("map",{scrollWheelZoom:false,preferCanvas:true,zoomControl:false}).setView([41.50,2.05],9);
 L.control.zoom({zoomInTitle:"Amplia el mapa",zoomOutTitle:"Redueix el mapa"}).addTo(map);
@@ -96,7 +154,7 @@ function rebuildLayers(){
   });
 }
 rebuildLayers();
-const available=()=>selectRoutes(routes,currentMonth,today);
+const available=()=>selectRoutes(seasonRoutes(),currentMonth,today);
 function fitMap(){
   const bounds=L.latLngBounds([]);
   (shown.size?[...shown]:available().map(r=>r.id)).forEach(id=>{const layer=routeLayers.get(id);if(layer)bounds.extend(layer.getBounds());});
@@ -133,7 +191,7 @@ function drawList(){
   const filtered=available();
   $("route-count").textContent=filtered.length;
   $("route-count-label").textContent=filtered.length===1?"sortida programada":"sortides programades";
-  if(!filtered.length)list.append(mk("p","no-routes","No hi ha cap propera sortida programada. Consulta la resta de la temporada."));
+  if(!filtered.length)list.append(mk("p","no-routes",!seasonRoutes().length?"No hi ha sortides programades per a aquesta temporada.":"No hi ha cap propera sortida programada. Consulta la resta de la temporada."));
   filtered.forEach(r=>{
     const row=mk("div","route"+(focused===r.id&&shown.has(r.id)?" active":""));row.style.setProperty("--route-color",r.color);
     const cb=mk("input");cb.type="checkbox";cb.checked=shown.has(r.id);cb.setAttribute("aria-label","Mostra "+r.name);cb.addEventListener("change",()=>toggle(r.id,cb.checked));
@@ -146,7 +204,7 @@ function drawList(){
   list.scrollTop=scrollTop;
   const missing=filtered.filter(r=>["pending","invalid","error"].includes(trackState(r))).length;
   $("selection-status").textContent=shown.size+" de "+filtered.length+" sortides seleccionades"+(missing?" · "+missing+(missing===1?" GPX pendent":" GPX pendents"):"");
-  $("all").disabled=currentMonth==="next"?routes.length===0:filtered.every(r=>shown.has(r.id));$("none").disabled=shown.size===0;
+  $("all").disabled=currentMonth==="next"?seasonRoutes().length===0:filtered.every(r=>shown.has(r.id));$("none").disabled=shown.size===0;
 }
 function metric(label,value,unit,note){
   const item=mk("div","metric");const strong=mk("strong","",value);if(unit)strong.append(document.createTextNode(" "),mk("small","",unit));item.append(mk("span","",label),strong);if(note)item.append(mk("p","metric-note",note));return item;
@@ -161,6 +219,7 @@ function drawDetails(){
   const r=focused&&shown.has(focused)?routeById(focused):shown.size===1?routeById([...shown][0]):null;
   window.CCG_WEATHER?.setAlertContext(r);
   if(!r){
+    if(!seasonRoutes().length){detail.append(mk("h2","detail-title","Cap sortida programada"),mk("p","empty","No hi ha sortides programades per a la temporada "+currentSeason+". Tria una altra temporada o un altre grup."));return;}
     if(currentMonth==="next"&&!available().length){
       detail.append(mk("h2","detail-title","Cap propera sortida"),mk("p","empty","Selecciona un mes o tota la temporada per consultar les sortides anteriors."));
       return;
@@ -213,6 +272,11 @@ months().forEach(m=>{const o=mk("option","",capitalize(monthName(m)));o.value=m;
 $("month").value=currentMonth;
 }
 rebuildMonths();
+onSeasonChanged=()=>{
+  today=madridDate();currentMonth=initialMode();
+  const first=available()[0];shown=new Set(first?[first.id]:[]);focused=first?.id??null;
+  $("route-list").scrollTop=0;map.closePopup();rebuildMonths();render(true);
+};
 function changeMode(mode){
   today=madridDate();
   if(currentMonth!==mode)$("route-list").scrollTop=0;
@@ -229,7 +293,7 @@ function refreshDate(){
   const newDay=madridDate();
   if(newDay!==today){
     today=newDay;
-    if(currentMonth==="next")changeMode("next");
+    if(!refreshDefaultSeason()&&currentMonth==="next")changeMode("next");
   }
 }
 setInterval(refreshDate,60000);
@@ -242,6 +306,7 @@ render(true);
 // Refresh on opening, every minute while visible, and when returning to the tab.
 let syncInFlight=false,lastSyncStarted=0;
 function applySchedule(schedule){
+  rememberYears(activeGroup,schedule);
   const next=mergeSchedule(schedule,bundledRoutes);
   if(JSON.stringify(metadata(next))===JSON.stringify(metadata(routes)))return;
   const prevFirst=available()[0]?.id,previousShown=shown.size;
@@ -250,19 +315,14 @@ function applySchedule(schedule){
   const candidates=available();const ids=new Set(candidates.map(r=>r.id));
   shown=new Set([...shown].filter(id=>ids.has(id)));
   if(currentMonth==="next"&&(previousShown||!prevFirst)&&prevFirst!==candidates[0]?.id){shown=new Set(candidates.map(r=>r.id));}
+  else if(!prevFirst&&candidates.length){shown=new Set([candidates[0].id]);}
   if(!focused||!shown.has(focused))focused=shown.size===1?[...shown][0]:null;
   rebuildMonths();map.closePopup();rebuildLayers();render(prevFirst!==candidates[0]?.id||previousShown!==shown.size);
-}
-function cacheSchedule(schedule){
-  const quote=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
-  const columns=["id","date","name","distance","elevation","speed","departure","arrival","outbound","return","url","sunrise","gpxFile"];
-  const csv=[[...window.CCG_SHEET.HEADERS,window.CCG_SHEET.SUNRISE_HEADER,window.CCG_SHEET.GPX_HEADER].map(quote).join(','),...schedule.map(r=>columns.map(k=>quote(r[k])).join(','))].join('\n');
-  try{localStorage.setItem(sheetCacheKey,csv);}catch{}
 }
 async function refreshSheet(){
   if(syncInFlight)return;syncInFlight=true;lastSyncStarted=Date.now();
   try{
-    const schedule=await fetchSchedule(activeGroup.csvUrl);applySchedule(schedule);cacheSchedule(schedule);loadSelectedTracks();
+    const schedule=await fetchSchedule(activeGroup.csvUrl);applySchedule(schedule);cacheSchedule(activeGroup,schedule);loadSelectedTracks();
     $("sheet-status").textContent="";$("sheet-status").dataset.state="synced";$("sheet-status").hidden=true;
   }catch(err){
     console.warn("Google Sheets: no s'ha pogut sincronitzar",err);
@@ -273,6 +333,10 @@ refreshSheet();
 setInterval(()=>{if(!document.hidden)refreshSheet();},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastSyncStarted>15000)refreshSheet();});
 }
+// The unselected-group landing page also learns newly added seasons over time.
+discoverSeasons();
+setInterval(()=>{if(!document.hidden){refreshDefaultSeason();discoverSeasons();}},300000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshDefaultSeason();if(Date.now()-lastDiscovery>300000)discoverSeasons();}});
 }
 startConsole().catch(err=>{
   console.error(err);

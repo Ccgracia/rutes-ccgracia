@@ -45,7 +45,7 @@
   const fields=['id','date','name','distance','elevation','speed','departure','arrival','outbound','return','url','sunrise','gpxFile'];
   function optionalTime(value){if(!value)return '';try{return time(value);}catch{return '';}}
   function parseSchedule(text){
-    const rows=csvRows(text);if(rows.length<1||rows.length>370)throw Error('Full buit o massa gran');
+    const rows=csvRows(text);if(rows.length<1||rows.length>6001)throw Error('Full buit o massa gran');
     const header=rows.shift().map(normalize),idx=HEADERS.map(h=>header.indexOf(normalize(h)));
     const gpxIdx=header.findIndex(h=>['GPX','Arxiu GPX','Archivo GPX'].map(normalize).includes(h));
     const sunriseIdx=header.findIndex(h=>[SUNRISE_HEADER,'Sortida del sol','Hora de sortida del sol','Hora de salida del sol'].map(normalize).includes(h));
