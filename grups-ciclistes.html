@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grups ciclistes · Club Ciclista Gràcia</title>
+<style>
+:root{color-scheme:light;--ink:#102947;--navy:#082441;--blue:#002D72;--pale:#eef4fa;--line:#dce5ed;--muted:#52647a;--red:#D22730}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--pale)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #ffbd51;outline-offset:3px}
+h2,h3,p{margin:0}
+h2,h3{line-height:1.13;letter-spacing:-.035em}
+.wrap{max-width:1320px;margin:auto;padding:20px 12px 24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 4px 18px #12244507;display:flex;flex-direction:column;min-width:0}
+.grouphead{padding:22px 24px;color:#fff;background:var(--navy)}
+.groupcard:nth-child(2n) .grouphead{background:var(--blue)}
+.eyebrow{display:flex;gap:10px;align-items:center;text-transform:uppercase;font-size:.82rem;font-weight:800;letter-spacing:.13em;margin-bottom:12px}
+.eyebrow:before{content:'';flex:0 0 30px;height:3px;background:var(--red)}
+.grouphead h2{font-size:1.65rem;overflow-wrap:anywhere}
+.cardbody{padding:24px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.cardbody p{color:var(--muted);font-size:.96rem}
+.description{min-height:4.7em}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;margin:17px 0 15px;border-top:1px solid var(--line);padding-top:16px}
+.metrics strong{display:block;font-size:1.06rem;line-height:1.15;overflow-wrap:anywhere}
+.metrics span{font-size:.78rem;color:var(--muted)}
+.flat{margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:12px 19px;font-weight:750;border:1px solid transparent;border-radius:4px;background:var(--blue);color:#fff;line-height:1.28;text-align:center;font-size:.92rem}
+.btn:hover{background:#001f50}
+.btn.secondary{border-color:var(--blue);color:var(--blue);background:#fff}
+.btn.secondary:hover{background:var(--pale)}
+.cardbody .btn{margin-top:auto}
+.note{font-size:.88rem;color:var(--muted);margin:18px 0 24px}
+.panel{padding:27px;border:1px solid var(--line);background:#fff;border-radius:8px}
+.panel h2{font-size:clamp(1.45rem,3vw,2rem);margin-bottom:8px}
+.panel p{color:var(--muted)}
+.panel .btn{margin-top:17px}
+@media(min-width:1150px){.metrics strong{font-size:1.22rem}}
+@media(max-width:1050px){.grid{gap:15px}.cardbody{padding:19px}.grouphead{padding:20px}}
+@media(max-width:840px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.grid{grid-template-columns:1fr;gap:15px}.wrap{padding:12px 8px 18px}.description{min-height:0}.grouphead{padding:17px 20px}.cardbody{padding:19px 20px}.metrics strong{font-size:1.2rem}.cardbody .btn{width:100%}.panel{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="wrap" aria-label="Grups ciclistes del Club Ciclista Gràcia">
+  <section class="grid" aria-label="Comparativa dels grups">
+    <article class="card groupcard">
+      <div class="grouphead"><span class="eyebrow">Carretera</span><h2>Super A</h2></div>
+      <div class="cardbody">
+        <p class="description">Per a ciclistes amb experiència que busquen rutes llargues i ritmes exigents.</p>
+        <div class="metrics">
+          <div><strong>140–180 km</strong><span>Distància</span></div>
+          <div><strong>27–31 km/h</strong><span>Velocitat mitjana</span></div>
+        </div>
+        <p class="flat">En pla: 33–39 km/h</p>
+        <a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/?grup=super-a" target="_blank" rel="noopener noreferrer" aria-label="Consulta les sortides de Super A">Consulta les sortides</a>
+      </div>
+    </article>
+    <article class="card groupcard">
+      <div class="grouphead"><span class="eyebrow">Carretera</span><h2>A</h2></div>
+      <div class="cardbody">
+        <p class="description">Rutes llargues, ports de muntanya i un ritme esportiu.</p>
+        <div class="metrics">
+          <div><strong>140–180 km</strong><span>Distància</span></div>
+          <div><strong>25–27 km/h</strong><span>Velocitat mitjana</span></div>
+        </div>
+        <p class="flat">En pla: 33–35 km/h</p>
+        <a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/?grup=grup-a" target="_blank" rel="noopener noreferrer" aria-label="Consulta les sortides de A">Consulta les sortides</a>
+      </div>
+    </article>
+    <article class="card groupcard">
+      <div class="grouphead"><span class="eyebrow">Carretera</span><h2>Super B</h2></div>
+      <div class="cardbody">
+        <p class="description">Un bon equilibri entre distància, ritme i desnivell.</p>
+        <div class="metrics">
+          <div><strong>110–160 km</strong><span>Distància</span></div>
+          <div><strong>24–26 km/h</strong><span>Velocitat mitjana</span></div>
+        </div>
+        <p class="flat">En pla: 30–35 km/h</p>
+        <a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/?grup=super-b" target="_blank" rel="noopener noreferrer" aria-label="Consulta les sortides de Super B">Consulta les sortides</a>
+      </div>
+    </article>
+    <article class="card groupcard">
+      <div class="grouphead"><span class="eyebrow">Carretera</span><h2>B</h2></div>
+      <div class="cardbody">
+        <p class="description">Sortides de carretera amb un ritme sostingut.</p>
+        <div class="metrics">
+          <div><strong>90–140 km</strong><span>Distància</span></div>
+          <div><strong>24–26 km/h</strong><span>Velocitat mitjana</span></div>
+        </div>
+        <p class="flat">En pla: 30–32 km/h</p>
+        <a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/?grup=grup-b" target="_blank" rel="noopener noreferrer" aria-label="Consulta les sortides de B">Consulta les sortides</a>
+      </div>
+    </article>
+    <article class="card groupcard">
+      <div class="grouphead"><span class="eyebrow">Carretera</span><h2>B2</h2></div>
+      <div class="cardbody">
+        <p class="description">Rutes de mitjana distància i ritme més moderat.</p>
+        <div class="metrics">
+          <div><strong>90–140 km</strong><span>Distància</span></div>
+          <div><strong>20–25 km/h</strong><span>Velocitat mitjana</span></div>
+        </div>
+        <p class="flat">En pla: 25–30 km/h</p>
+        <a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/?grup=grup-b2" target="_blank" rel="noopener noreferrer" aria-label="Consulta les sortides de B2">Consulta les sortides</a>
+      </div>
+    </article>
+    <article class="card groupcard">
+      <div class="grouphead"><span class="eyebrow">Carretera</span><h2>C</h2></div>
+      <div class="cardbody">
+        <p class="description">Per gaudir de la carretera amb una velocitat mitjana moderada.</p>
+        <div class="metrics">
+          <div><strong>80–120 km</strong><span>Distància</span></div>
+          <div><strong>20–22 km/h</strong><span>Velocitat mitjana</span></div>
+        </div>
+        <p class="flat">En pla: 25–27 km/h</p>
+        <a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/?grup=grup-c" target="_blank" rel="noopener noreferrer" aria-label="Consulta les sortides de C">Consulta les sortides</a>
+      </div>
+    </article>
+    <article class="card groupcard">
+      <div class="grouphead"><span class="eyebrow">Carretera</span><h2>D</h2></div>
+      <div class="cardbody">
+        <p class="description">Un grup per rodar amb un ritme tranquil i compartir la jornada.</p>
+        <div class="metrics">
+          <div><strong>80–120 km</strong><span>Distància</span></div>
+          <div><strong>20 km/h</strong><span>Velocitat mitjana</span></div>
+        </div>
+        <p class="flat">En pla: 25 km/h</p>
+        <a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/?grup=grup-d" target="_blank" rel="noopener noreferrer" aria-label="Consulta les sortides de D">Consulta les sortides</a>
+      </div>
+    </article>
+    <article class="card groupcard">
+      <div class="grouphead"><span class="eyebrow">Carretera</span><h2>E</h2></div>
+      <div class="cardbody">
+        <p class="description">Sortides amb distàncies més curtes, habitualment cap a la costa nord o la Roca.</p>
+        <div class="metrics">
+          <div><strong>~80 km</strong><span>Distància</span></div>
+          <div><strong>18–20 km/h</strong><span>Velocitat mitjana</span></div>
+        </div>
+        <p class="flat">En pla: 23–25 km/h</p>
+        <a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/?grup=grup-e" target="_blank" rel="noopener noreferrer" aria-label="Consulta les sortides de E">Consulta les sortides</a>
+      </div>
+    </article>
+    <article class="card groupcard">
+      <div class="grouphead"><span class="eyebrow">Gravel</span><h2>Gravel</h2></div>
+      <div class="cardbody">
+        <p class="description">Camins, pistes, natura i aventura.</p>
+        <div class="metrics">
+          <div><strong>Variable</strong><span>Distància</span></div>
+          <div><strong>15–18 km/h</strong><span>Velocitat mitjana</span></div>
+        </div>
+        <p class="flat">En pla: 18–25 km/h</p>
+        <a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/?grup=gravel" target="_blank" rel="noopener noreferrer" aria-label="Consulta les sortides de Gravel">Consulta les sortides</a>
+      </div>
+    </article>
+    <article class="card groupcard">
+      <div class="grouphead"><span class="eyebrow">Especials</span><h2>Especials</h2></div>
+      <div class="cardbody">
+        <p class="description">Sortides fora de Barcelona per descobrir noves comarques.</p>
+        <div class="metrics">
+          <div><strong>Variable</strong><span>Distància</span></div>
+          <div><strong>Variable</strong><span>Velocitat mitjana</span></div>
+        </div>
+        <p class="flat">En pla: —</p>
+        <a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/?grup=especials" target="_blank" rel="noopener noreferrer" aria-label="Consulta les sortides de Especials">Consulta les sortides</a>
+      </div>
+    </article>
+  </section>
+  <p class="note">Velocitats i distàncies orientatives segons la informació publicada a la web oficial.</p>
+  <section class="panel">
+    <h2>No saps quin grup triar?</h2>
+    <p>Explica'ns la distància i el ritme que acostumes a portar i t'ajudarem a trobar un grup.</p>
+    <a class="btn" href="mailto:ccgracia@ccgracia.org?subject=Quin%20grup%20em%20recomaneu%3F" target="_blank" rel="noopener noreferrer">Parlem-ne</a>
+  </section>
+</main>
+</body>
+</html>
