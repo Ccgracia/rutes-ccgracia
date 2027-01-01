@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fes-te soci · Club Ciclista Gràcia</title>
+<style>
+:root{color-scheme:light;--ink:#102947;--navy:#082441;--blue:#002D72;--red:#D22730;--pale:#EEF4FA;--line:#DCE5ED;--muted:#526478}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+h2,h3,p{margin:0}
+h2,h3{line-height:1.15;letter-spacing:-.03em;color:var(--navy)}
+h2{font-size:clamp(28px,4vw,44px);font-weight:850}
+h3{font-size:22px}
+.section{padding:28px 0 34px}
+.pale{background:var(--pale)}
+.wrap{max-width:1320px;margin:auto;padding:0 12px}
+.heading{margin-bottom:26px}
+.heading p{color:var(--muted);margin-top:8px;max-width:760px}
+.label{display:flex;align-items:center;gap:9px;color:var(--blue);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.label:before{content:"";flex:0 0 24px;height:3px;background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.panel{padding:26px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0;box-shadow:0 3px 14px #10294707}
+.rate{display:flex;flex-direction:column;align-items:flex-start}
+.rate p{color:var(--muted);margin:7px 0 0}
+.price{font-size:clamp(42px,5vw,54px);line-height:1;letter-spacing:-.06em;font-weight:850;color:var(--blue);margin:17px 0 9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:47px;padding:11px 22px;font-weight:750;font-size:15px;line-height:1.3;border:1px solid var(--blue);border-radius:4px;background:var(--blue);color:#fff;text-decoration:none;max-width:100%;transition:background .15s,color .15s}
+.btn:hover{background:var(--navy)}
+.btn.secondary{background:#fff;color:var(--blue)}
+.btn.secondary:hover{background:var(--pale)}
+.rate .btn{margin-top:auto}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.visit p{color:var(--muted);margin-top:12px;max-width:540px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.faq h3{margin-bottom:12px}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+details:last-of-type{border-bottom:0;padding-bottom:0}
+summary{font-weight:700;cursor:pointer;line-height:1.4;color:var(--ink)}
+summary::marker{color:var(--blue)}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+@media(max-width:850px){.grid{gap:14px}.panel{padding:20px}.split{gap:22px}}
+@media(max-width:650px){.section{padding:22px 0 26px}.heading{margin-bottom:19px}.grid,.split{grid-template-columns:1fr;gap:14px}.split{align-items:start;gap:24px}.price{font-size:46px}.panel{padding:20px}.actions{margin-top:18px}}
+</style>
+</head>
+<body>
+<main>
+<section class="section pale" aria-labelledby="quotes">
+<div class="wrap">
+<div class="heading">
+<div class="label">Quotes publicades</div>
+<h2 id="quotes">Temporada 2027</h2>
+</div>
+<div class="grid">
+<article class="panel rate"><h3>Nova alta ciclista</h3><div class="price">150 €</div><p>100 € d'alta + 50 € de quota anual. Inclou el mallot del club.</p></article>
+<article class="panel rate"><h3>Soci ciclista</h3><div class="price">50 €</div><p>Quota anual del soci ciclista.</p></article>
+<article class="panel rate"><h3>Soci no ciclista</h3><div class="price">25 €</div><p>Quota anual del soci no ciclista.</p></article>
+</div></div></section>
+<section class="section" aria-labelledby="visita">
+<div class="wrap split">
+<div class="visit">
+<h2 id="visita">Vine a conèixer-nos</h2>
+<p>Ens pots trobar a la seu social del carrer de Berga, 23, Barcelona, els divendres de 18 a 20 h.</p>
+<div class="actions">
+<a class="btn" href="mailto:ccgracia@ccgracia.org?subject=Vull%20fer-me%20soci%20del%20CCGr%C3%A0cia">Demana informació</a>
+<a class="btn secondary" href="https://ccgracia.github.io/rutes-ccgracia/grups-ciclistes.html" target="_blank" rel="noopener noreferrer">Troba el teu grup</a>
+</div>
+</div>
+<div class="panel faq">
+<h3>Preguntes freqüents</h3>
+<details><summary>He de tenir experiència?</summary><p>Hi ha grups amb diferents ritmes i distàncies. Contacta amb el club per trobar el més adequat.</p></details>
+<details><summary>On comencen les sortides?</summary><p>Habitualment als Jardinets de Gràcia, davant de la Casa Fuster.</p></details>
+<details><summary>Com puc tramitar l'alta?</summary><p>Escriu a secretaria o visita la seu social. De moment, no disposem de l'opció de tramitar l'alta en línia.</p></details>
+</div>
+</div></section>
+</main>
+</body>
+</html>
