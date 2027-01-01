@@ -1,0 +1,42 @@
+{
+  "cards": {
+    "butlleti": {
+      "categories": [
+        "Comunicat Club",
+        "Noticies"
+      ],
+      "date": "2026-12-26T17:23:59+00:00",
+      "description": "Nadal, lectures, avantatges i nous reptes per al 2027!",
+      "image": "https://static.wixstatic.com/media/f4f6aa_bdca73b23a7b484ca7a7783a160be147~mv2.jpg/v1/fit/w_912,h_609,al_c,q_80/file.png",
+      "month": "Desembre 2026",
+      "title": "‍♂️ BUTLLETÍ DEL CLUB CICLISTA GRÀCIA",
+      "url": "https://www.ccgracia.org/post/butllet%C3%AD-del-club-ciclista-gr%C3%A0cia"
+    },
+    "reportatges": {
+      "categories": [
+        "Comunicat Club",
+        "Reportatges",
+        "Noticies"
+      ],
+      "date": "2026-10-17T16:14:56+00:00",
+      "description": "El Club Ciclista Gràcia celebra l’Esmorzar de Germanor a Font de les Planes amb més de 100 socis i sòcies, en una jornada de ciclisme, companyonia i retrobaments.",
+      "image": "https://static.wixstatic.com/media/f4f6aa_970f3c50a9964afb98b16d64fa6fab97~mv2.jpg/v1/fit/w_1000,h_454,al_c,q_80/file.png",
+      "month": "Octubre 2026",
+      "title": "ESMORZAR DE GERMANOR: quan el millor del ciclisme és compartir-lo!",
+      "url": "https://www.ccgracia.org/post/esmorzar-de-germanor-quan-el-millor-del-ciclisme-%C3%A9s-compartir-lo"
+    },
+    "vida": {
+      "categories": [
+        "Comunicat Club",
+        "Noticies"
+      ],
+      "date": "2026-12-15T19:30:18+00:00",
+      "description": "Ja tenim el veredicte del jurat! Després de la reunió del jurat del Concurs Fotogràfic 2026, ja hem seleccionat les 10 fotografies finalistes d'aquesta edició. Moltes gràcies a totes les sòcies i socis que hi heu participat i que heu compartit les vostres imatges. Ha estat…",
+      "image": "https://static.wixstatic.com/media/f4f6aa_4889fa2de1434efe8a9a4e9228fe4547~mv2.jpg/v1/fit/w_1000,h_756,al_c,q_80/file.png",
+      "month": "Desembre 2026",
+      "title": "JA TENIM LES 10 FOTOGRAFIES FINALISTES DEL CONCURS FOTOGRÀFIC 2026!",
+      "url": "https://www.ccgracia.org/post/ja-tenim-les-10-fotografies-finalistes-del-concurs-fotogr%C3%A0fic-2026"
+    }
+  },
+  "schema": 1
+}
