@@ -100,3 +100,36 @@
 /* Season selector, using the same responsive club design as the group picker. */
 .season-picker{margin-bottom:14px}.season-picker select{font-weight:650;color:var(--blue)}
 @media(max-width:660px){.season-picker{margin-bottom:10px}}
+
+
+/* Identitat visual CC Gracia 2027 - coordinada amb la web del club. */
+:root {
+  --blue: #002D72; /* Pantone 288 C */
+  --red: #D22730;  /* Pantone 1795 C */
+  --navy: #082441;
+  --ink: #102947;
+  --muted: #526478;
+  --bg: #EEF4FA;
+  --line: #DCE5ED;
+  --surface: #FFFFFF;
+}
+h1, .detail-title { color: var(--navy); }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue);
+}
+.eyebrow::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 3px;
+  flex: 0 0 22px;
+  background: var(--red);
+}
+.btn { border-radius: 4px; }
+.btn.outline {
+  color: var(--blue);
+  border-color: var(--blue);
+}
