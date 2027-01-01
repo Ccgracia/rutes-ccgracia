@@ -95,5 +95,33 @@ Consulta el document
 <p class="docnote">Els documents s'obren en una pestanya nova i poden requerir permisos d'accés de Google Drive. Si no hi tens accés, <a href="mailto:ccgracia@ccgracia.org?subject=Acc%C3%A9s%20documentaci%C3%B3%20del%20club">contacta amb secretaria</a>.</p>
 </div></section>
 </main>
+  <script>
+document.addEventListener("click", function(event) {
+  const enlace = event.target.closest("a[href]");
+
+  if (!enlace || window.parent === window) return;
+
+  const url = new URL(enlace.href);
+
+  const esGoogle =
+    url.origin === "https://drive.google.com" ||
+    url.origin === "https://docs.google.com";
+
+  if (!esGoogle) return;
+
+  const origenWix = document.referrer
+    ? new URL(document.referrer).origin
+    : window.location.ancestorOrigins?.[0];
+
+  if (!origenWix) return;
+
+  event.preventDefault();
+
+  window.parent.postMessage({
+    type: "CCGRACIA_DOCUMENT",
+    url: url.href
+  }, origenWix);
+});
+</script>
 </body>
 </html>
