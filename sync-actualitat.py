@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actualitza les tres targetes de la portada a partir del RSS públic de Wix."""
+"""Actualitza les targetes de la portada i les notícies del centenari a partir del RSS públic de Wix."""
 import calendar
 import email.utils
 import html
@@ -124,7 +124,22 @@ def select(posts, old):
             if prev and post["url"] == prev.get("url") and not post["image"]:
                 post = dict(post, image=prev.get("image",""))
             cards[key] = post
-    return {"schema": 1, "cards": cards}
+    # Centenari: només entrades amb la categoria exacta (sense inferir pel títol).
+    # Conservem notícies que han deixat de sortir al RSS limitat de Wix.
+    previous = old.get("centenari", [])
+    if not isinstance(previous, list):
+        previous = []
+    observed = {p["url"] for p in posts}
+    archive = {
+        p["url"]: p for p in previous
+        if isinstance(p, dict) and isinstance(p.get("url"), str)
+        and isinstance(p.get("date"), str) and p["url"] not in observed
+    }
+    for p in posts:
+        if any(norm(c.strip()) == "centenari" for c in p["categories"]):
+            archive[p["url"]] = p
+    centenari = sorted(archive.values(), key=lambda p: p["date"], reverse=True)[:6]
+    return dict(old, schema=1, cards=cards, centenari=centenari)
 
 def main():
     request = urllib.request.Request(FEED,headers={"User-Agent":"CCGracia-Actualitat/1.0", "Accept":"application/rss+xml, application/xml, text/xml"})
