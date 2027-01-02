@@ -63,7 +63,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 <main>
 <section class="pagehead">
   <div class="wrap">
-    <div class="crumb"><a href="https://www.ccgracia.org/" target="_blank" rel="noopener noreferrer">Inici</a> / El club</div>
+    <div class="crumb"><a data-enllac="inici" href="https://www.ccgracia.org/" target="_blank" rel="noopener noreferrer">Inici</a> / El club</div>
     <h1>El club</h1>
     <p>Una entitat del barri de Gràcia amb una llarga trajectòria ciclista.</p>
   </div>
@@ -77,9 +77,9 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
       <p>Ens trobem els dissabtes als Jardinets de Gràcia, davant de la Casa Fuster.</p>
       <div class="actions">
         <!-- Si la pàgina d'història canvia d'adreça, modifica aquest enllaç. -->
-        <a class="btn secondary" href="https://www.ccgracia.org/historiadelclub" target="_blank" rel="noopener noreferrer">Història del club</a>
+        <a class="btn secondary" data-enllac="historia" href="https://www.ccgracia.org/historiadelclub" target="_blank" rel="noopener noreferrer">Història del club</a>
         <!-- Enllaç a la pàgina del centenari. -->
-        <a class="btn" href="https://www.ccgracia.org/centenari" target="_blank" rel="noopener noreferrer" title="Descobreix el centenari del club">Centenari</a>
+        <a class="btn" data-enllac="centenari" href="https://www.ccgracia.org/centenari" target="_blank" rel="noopener noreferrer" title="Descobreix el centenari del club">Centenari</a>
       </div>
     </div>
     <figure class="club-photo">
@@ -99,21 +99,22 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
       <article class="panel">
         <h3>Nutrició</h3>
         <p>Cuida tu Alimento: un espai per compartir receptes, idees d’alimentació, hidratació i recuperació, des de l’experiència dels aficionats al ciclisme.</p>
-        <a class="btn secondary" href="https://www.ccgracia.org/nutricio" target="_blank" rel="noopener noreferrer">Descobreix les receptes</a>
+        <a class="btn secondary" data-enllac="nutricio" href="https://www.ccgracia.org/nutricio" target="_blank" rel="noopener noreferrer">Descobreix les receptes</a>
       </article>
       <article class="panel">
         <h3>Actualitat i cultura</h3>
         <p>Reportatges, butlletí i fotografies del club.</p>
-        <a class="btn secondary" href="https://www.ccgracia.org/reportatgesblog" target="_blank" rel="noopener noreferrer">Veure notícies</a>
+        <a class="btn secondary" data-enllac="actualitat" href="https://www.ccgracia.org/reportatgesblog" target="_blank" rel="noopener noreferrer">Veure notícies</a>
       </article>
       <article class="panel">
         <h3>Seu social</h3>
         <p>Carrer de Berga, 23. Divendres de 18 a 20 h.</p>
-        <a class="btn secondary" href="mailto:ccgracia@ccgracia.org" target="_blank" rel="noopener noreferrer">Contacta amb nosaltres</a>
+        <a class="btn secondary" data-enllac="correu" href="mailto:ccgracia@ccgracia.org" target="_blank" rel="noopener noreferrer">Contacta amb nosaltres</a>
       </article>
     </div>
   </div>
 </section>
 </main>
+<script src="./enllacos.js"></script>
 </body>
 </html>

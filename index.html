@@ -53,12 +53,13 @@
   <p id="alert-context" class="alert-context" aria-live="polite">Mapa oficial vigent per a Catalunya. Consulta les comarques i el dia que t’interessin.</p>
   <p>Mapa de Situació Meteorològica de Perill del Meteocat: calor, pluja intensa, vent, neu, temps violent i altres fenòmens.</p>
   <p>Tria el dia i revisa les comarques del recorregut. El mapa no creua automàticament els avisos amb el GPX. Si el mapa no es carrega, consulta directament les fonts oficials. L'absència d'un avís no garanteix unes condicions segures.</p>
-  <div class="alert-links"><a class="btn" href="https://www.meteo.cat/prediccio/general" target="_blank" rel="noopener noreferrer">Consulta Meteocat</a><a class="btn outline" href="https://www.aemet.es/es/eltiempo/prediccion/avisos" target="_blank" rel="noopener noreferrer">Avisos AEMET</a><button type="button" class="secondary" id="alert-refresh">Actualitza el mapa</button></div>
+  <div class="alert-links"><a class="btn" data-enllac="meteocat" href="https://www.meteo.cat/prediccio/general" target="_blank" rel="noopener noreferrer">Consulta Meteocat</a><a class="btn outline" data-enllac="aemet" href="https://www.aemet.es/es/eltiempo/prediccion/avisos" target="_blank" rel="noopener noreferrer">Avisos AEMET</a><button type="button" class="secondary" id="alert-refresh">Actualitza el mapa</button></div>
   <p class="weather-note">El giny es torna a carregar cada 10 minuts mentre la pàgina és visible. Consulta sempre la data i la vigència de l'avís. Les decisions sobre les sortides corresponen al club.</p>
  </div>
  <div class="alert-widget"><iframe id="meteo-alert-frame" title="Mapa oficial d'avisos de Meteocat" loading="lazy" width="297" height="525" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="weather-source">Font: Servei Meteorològic de Catalunya (Meteocat)</p></div>
 </section>
 <footer id="footer">Club Ciclista Gràcia</footer>
 </main>
+<script src="./enllacos.js"></script>
 </body>
 </html>

@@ -44,7 +44,7 @@ h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.6px;line-height:1.15;margin:0
 <main>
 <header>
  <div><p class="eyebrow" id="season">TEMPORADA</p><h1>Pròximes sortides</h1><p class="intro">Tria el teu grup i consulta la ruta, el mapa, el perfil i el GPX.</p></div>
- <a class="btn outline" id="calendar" href="./" target="_blank" rel="noopener noreferrer">Tot el calendari</a>
+ <a class="btn outline" id="calendar" data-enllac="calendariConsola" href="./" target="_blank" rel="noopener noreferrer">Tot el calendari</a>
 </header>
 <section id="cards" aria-label="Pròximes sortides dels grups"><div class="empty">Carregant les sortides...</div></section>
 <div class="nav" id="nav" hidden><button type="button" id="prev" aria-label="Grups anteriors">‹</button><span id="count" aria-live="polite"></span><button type="button" id="next" aria-label="Grups següents">›</button></div>
@@ -62,7 +62,7 @@ let cards=[],offset=0,loading=false,season='',lastLoad=0;
 const memory=new Map();
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a;};
 const pageSize=()=>narrow.matches?1:2;
-function calendarURL(group){const url=new URL(base);url.searchParams.set('temporada',season);if(group)url.searchParams.set('grup',group);return url.href;}
+function calendarURL(group){if(window.CCGRACIA_ENLLACOS)return window.CCGRACIA_ENLLACOS.calendarURL(group,season,base.href);const url=new URL(base);url.searchParams.set('temporada',season);if(group)url.searchParams.set('grup',group);return url.href;}
 function makeCard({group,route,source}){
  const card=el('article','card');
  const top=el('div','cardtop');const date=el('div','date');
@@ -144,5 +144,6 @@ refresh();setInterval(()=>{if(!document.hidden)refresh();},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLoad>15000)refresh();});
 });
 </script>
+<script src="./enllacos.js"></script>
 </body>
 </html>

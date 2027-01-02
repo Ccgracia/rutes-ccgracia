@@ -4,30 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actualitat i vida de club · Club Ciclista Gràcia</title>
-<!-- =======================================================
-     ENLLACOS / CONFIGURACIÓ DELS BOTONS
-     Canvia només les adreces entre cometes d'aquest bloc.
-     Els enllaços de les notícies s'actualitzen automàticament
-     amb l'RSS; aquí es defineixen els enllaços de reserva.
-     ======================================================= -->
-<script>
-const ENLLACOS = {
-  actualitat: "https://www.ccgracia.org/reportatgesblog", // Tota l’actualitat i Vida de club (enllaç de reserva)
-  butlleti: "https://www.ccgracia.org/butlleti", // Butlletí (enllaç de reserva)
-  reportatges: "https://www.ccgracia.org/sortidesespecials", // Reportatges (enllaç de reserva)
-  centenari: "https://www.ccgracia.org/centenari", // Botó del centenari i enllaç del peu
-  espaiSoci: "https://www.ccgracia.org/espai-soci", // Espai soci / Gestions del soci
-  collaboradors: "https://www.ccgracia.org/col-laboradors", // Col·laboradors i avantatges
-  fesTeSoci: "https://www.ccgracia.org/fes-te-soci", // Fes-te soci
-  inici: "https://www.ccgracia.org/", // Inici i logotip
-  calendari: "https://www.ccgracia.org/rutes", // Calendari de sortides
-  grups: "https://www.ccgracia.org/grups", // Grups ciclistes
-  ciclismeFemeni: "mailto:ccgracia@ccgracia.org?subject=Ciclisme%20femen%C3%AD", // Ciclisme femení
-  correu: "mailto:ccgracia@ccgracia.org", // Correu de contacte
-  telefon: "tel:+34934151842" // Telèfon de contacte
-};
-</script>
-
 <style>
 :root{color-scheme:light;--ink:#102947;--navy:#082441;--blue:#002D72;--red:#D22730;--pale:#EEF4FA;--line:#DCE5ED;--muted:#526478}
 *{box-sizing:border-box}
@@ -109,25 +85,25 @@ footer{background:var(--navy);color:#dae6f4;border-top:4px solid var(--red);padd
 <a class="btn" data-enllac="centenari" href="https://www.ccgracia.org/centenari" target="_blank" rel="noopener noreferrer">Descobreix el centenari</a>
 </div></div></section>
 <section class="section" aria-labelledby="el-teu-club"><div class="wrap"><div class="heading"><div><div class="label">El teu club</div><h2 id="el-teu-club">Tot el que necessites, a un clic</h2></div></div><div class="grid"><article class="panel"><h3>Espai soci</h3><p>Llicències, classificació, equipació i gestions.</p>
-<a class="btn secondary" data-enllac="espaiSoci" href="https://ccgracia.github.io/rutes-ccgracia/espai-soci.html" target="_blank" rel="noopener noreferrer">Accedeix a l&#x27;espai soci</a>
+<a class="btn secondary" data-enllac="espaiSoci" href="https://www.ccgracia.org/espai-soci" target="_blank" rel="noopener noreferrer">Accedeix a l&#x27;espai soci</a>
 </article><article class="panel"><h3>Col·laboradors</h3><p>Consulta els avantatges i descomptes del club.</p>
 <a class="btn secondary" data-enllac="collaboradors" href="https://www.ccgracia.org/col-laboradors" target="_blank" rel="noopener noreferrer">Veure avantatges</a>
 </article><article class="panel"><h3>Forma part del club</h3><p>Vine a conèixer-nos i tria el grup que millor s&#x27;adapti a tu.</p>
-<a class="btn" data-enllac="fesTeSoci" href="https://ccgracia.github.io/rutes-ccgracia/fes-te-soci.html" target="_blank" rel="noopener noreferrer">Fes-te soci</a>
+<a class="btn" data-enllac="fesTeSoci" href="https://www.ccgracia.org/fes-te-soci" target="_blank" rel="noopener noreferrer">Fes-te soci</a>
 </article></div></div></section>
 </main>
 <footer><div class="wrap footergrid"><div>
 <a class="brand" data-enllac="inici" href="https://www.ccgracia.org/" target="_blank" rel="noopener noreferrer"><img src="data:image/png;base64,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" alt=""><span>CLUB CICLISTA<br><b>GRÀCIA</b></span></a>
 <p>Pedalem junts des de 1929.</p></div><div><h3>Descobreix el club</h3>
-<a data-enllac="calendari" href="https://ccgracia.github.io/rutes-ccgracia/" target="_blank" rel="noopener noreferrer">Calendari de sortides</a>
-<a data-enllac="grups" href="https://ccgracia.github.io/rutes-ccgracia/grups-ciclistes.html" target="_blank" rel="noopener noreferrer">Grups ciclistes</a>
+<a data-enllac="calendariWeb" href="https://www.ccgracia.org/rutes" target="_blank" rel="noopener noreferrer">Calendari de sortides</a>
+<a data-enllac="grupsWeb" href="https://www.ccgracia.org/grups" target="_blank" rel="noopener noreferrer">Grups ciclistes</a>
 <a data-enllac="ciclismeFemeni" href="mailto:ccgracia@ccgracia.org?subject=Ciclisme%20femen%C3%AD">Ciclisme femení</a>
 <a data-enllac="centenari" href="https://www.ccgracia.org/centenari" target="_blank" rel="noopener noreferrer">Centenari</a>
 </div><div><h3>Espai soci</h3>
-<a data-enllac="espaiSoci" href="https://ccgracia.github.io/rutes-ccgracia/espai-soci.html" target="_blank" rel="noopener noreferrer">Gestions del soci</a>
+<a data-enllac="espaiSoci" href="https://www.ccgracia.org/espai-soci" target="_blank" rel="noopener noreferrer">Gestions del soci</a>
 <a data-enllac="collaboradors" href="https://www.ccgracia.org/col-laboradors" target="_blank" rel="noopener noreferrer">Col·laboradors</a>
 <a data-enllac="butlleti" href="https://www.ccgracia.org/butlleti" target="_blank" rel="noopener noreferrer">Butlletí i notícies</a>
-<a data-enllac="fesTeSoci" href="https://ccgracia.github.io/rutes-ccgracia/fes-te-soci.html" target="_blank" rel="noopener noreferrer">Fes-te soci</a>
+<a data-enllac="fesTeSoci" href="https://www.ccgracia.org/fes-te-soci" target="_blank" rel="noopener noreferrer">Fes-te soci</a>
 </div><div><h3>Ens trobem a Gràcia</h3><p>Carrer de Berga, 23<br>08012 Barcelona<br>Divendres, 18–20 h</p>
 <a data-enllac="correu" href="mailto:ccgracia@ccgracia.org">ccgracia@ccgracia.org</a>
 <a data-enllac="telefon" href="tel:+34934151842">934 151 842</a>
@@ -136,15 +112,7 @@ footer{background:var(--navy);color:#dae6f4;border-top:4px solid var(--red);padd
 <a data-enllac="inici" href="https://www.ccgracia.org/" target="_blank" rel="noopener noreferrer">Inici</a>
 </div></footer>
 
-<script>
-// Aplica els enllaços de la configuració abans de llegir les notícies.
-document.querySelectorAll("a[data-enllac]").forEach(function (boto) {
-  const adreca = ENLLACOS[boto.dataset.enllac];
-  if (typeof adreca === "string" && adreca.trim()) {
-    boto.setAttribute("href", adreca);
-  }
-});
-</script>
+<script src="./enllacos.js"></script>
 
 <script>
 (function(){
